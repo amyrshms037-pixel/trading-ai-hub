@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101522">
+<title>Trading AI Hub</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141c2e;--panel2:#1b2740;--line:#2c3a55;--text:#eef3ff;--muted:#a8b5cc;--blue:#6ea8fe;--green:#57d6a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#172644 0,#0b1020 48%);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+.wrap{max-width:1100px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:clamp(24px,5vw,36px);margin:0}.sub{color:var(--muted);margin:4px 0 0}.pill{border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--green);font-size:12px}
+.panel{background:rgba(20,28,46,.94);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 12px 30px #0003}
+label{display:block;font-weight:bold;margin:0 0 7px}textarea,input{width:100%;background:#0d1526;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;font:inherit;outline:none}textarea{min-height:145px;resize:vertical}textarea:focus,input:focus{border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button,.linkbtn{border:0;border-radius:10px;padding:10px 14px;background:#315b9d;color:white;font:inherit;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary,.linkbtn.secondary{background:#26344d;color:var(--text);border:1px solid var(--line)}button.green{background:#167c61}
+.small{font-size:12px;color:var(--muted)}.section-title{margin:0 0 10px;font-size:18px}.hint{background:#101a2d;border-right:3px solid var(--blue);padding:10px 12px;border-radius:8px;color:var(--muted);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{padding:13px}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div><h1>Trading AI Hub</h1><p class="sub">اتاق همکاری ChatGPT و Claude برای تحقیق، نقد و تصمیم‌سازی</p></div>
+ <span class="pill">نسخه اولیه · دستی و بدون API</span>
+</header>
+
+<section class="panel">
+ <label for="mission">مأموریت / سؤال اصلی</label>
+ <textarea id="mission" placeholder="مثلاً: این استراتژی معاملاتی را از نظر منطق ورود، حد ضرر، نسبت ریسک به بازده و شرایط بازار بررسی کنید..."></textarea>
+ <div class="actions">
+  <button onclick="copyText('mission')">کپی مأموریت</button>
+  <button class="secondary" onclick="clearField('mission')">پاک‌کردن</button>
+ </div>
+ <p class="small">برای شروع، سؤال را اینجا بنویس. سپس آن را به هر دو مدل بفرست و پاسخ‌ها را در کادرهای پایین قرار بده.</p>
+</section>
+
+<div class="grid">
+ <section class="panel">
+  <h2 class="section-title">۱. ChatGPT</h2>
+  <a class="linkbtn" href="https://chatgpt.com/" target="_blank" rel="noopener">باز کردن ChatGPT</a>
+  <label for="gpt" style="margin-top:14px">پاسخ ChatGPT</label>
+  <textarea id="gpt" placeholder="پاسخ ChatGPT را اینجا جای‌گذاری کن..."></textarea>
+  <div class="actions">
+   <button onclick="copyText('gpt')">کپی پاسخ</button>
+   <button class="secondary" onclick="clearField('gpt')">پاک‌کردن</button>
+  </div>
+ </section>
+ <section class="panel">
+  <h2 class="section-title">۲. Claude</h2>
+  <a class="linkbtn" href="https://claude.ai/" target="_blank" rel="noopener">باز کردن Claude</a>
+  <label for="claude" style="margin-top:14px">پاسخ Claude</label>
+  <textarea id="claude" placeholder="پاسخ Claude را اینجا جای‌گذاری کن..."></textarea>
+  <div class="actions">
+   <button onclick="copyText('claude')">کپی پاسخ</button>
+   <button class="secondary" onclick="clearField('claude')">پاک‌کردن</button>
+  </div>
+ </section>
+</div>
+
+<section class="panel">
+ <h2 class="section-title">۳. نقد متقابل و داوری</h2>
+ <p class="small">متن آماده را کپی کن و در مدل مربوطه بفرست. تبادل خودکار در این نسخه فعال نیست.</p>
+ <div class="actions">
+  <button onclick="makeCritique('claude')">آماده‌سازی نقد ChatGPT برای Claude</button>
+  <button onclick="makeCritique('gpt')">آماده‌سازی نقد Claude برای ChatGPT</button>
+  <button class="green" onclick="makeVerdict()">ساخت درخواست داوری نهایی</button>
+ </div>
+ <label for="handoff" style="margin-top:14px">متن آماده انتقال</label>
+ <textarea id="handoff" placeholder="با انتخاب یکی از دکمه‌ها، متن اینجا ساخته می‌شود..." style="min-height:180px"></textarea>
+ <div class="actions">
+  <button onclick="copyText('handoff')">کپی متن انتقال</button>
+  <button class="secondary" onclick="clearField('handoff')">پاک‌کردن</button>
+ </div>
+</section>
+
+<section class="panel">
+ <h2 class="section-title">۴. تصمیم نهایی مدیر</h2>
+ <label for="decision">تصمیم، دلیل و اقدام بعدی</label>
+ <textarea id="decision" placeholder="تصمیم نهایی من چیست؟ بر چه شواهدی تکیه دارد؟ قدم بعدی چیست؟"></textarea>
+ <div class="actions">
+  <button onclick="copyText('decision')">کپی تصمیم</button>
+  <button class="secondary" onclick="clearField('decision')">پاک‌کردن</button>
+  <button class="secondary" onclick="clearAll()">پاک‌کردن همه کادرها</button>
+ </div>
+</section>
+
+<div class="hint">حریم خصوصی: این صفحه در مرورگر اجرا می‌شود و در این نسخه اطلاعات را به سرور اختصاصی ذخیره یا ارسال نمی‌کند. اما وقتی متن را در ChatGPT یا Claude می‌فرستی، همان متن به سرویس آن مدل ارسال می‌شود. اطلاعات حساس، رمزها و کلیدهای API را وارد نکن.</div>
+<footer>Trading AI Hub · نسخه آزمایشی محلی · تصمیم نهایی با مدیر انسانی است.</footer>
+</div>
+<script>
+function val(id){return document.getElementById(id).value.trim()}
+function copyText(id){const t=val(id);if(!t){alert('این کادر خالی است.');return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>alert('کپی شد.')).catch(()=>fallback(t))}else fallback(t)}
+function fallback(t){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();alert('کپی شد.')}
+function clearField(id){document.getElementById(id).value=''}
+function clearAll(){['mission','gpt','claude','handoff','decision'].forEach(clearField)}
+function makeCritique(target){
+ const mission=val('mission')||'مأموریت در کادر مربوطه وارد نشده است.';
+ const g=val('gpt')||'پاسخ ChatGPT هنوز وارد نشده است.';
+ const c=val('claude')||'پاسخ Claude هنوز وارد نشده است.';
+ let text='';
+ if(target==='claude') text=`لطفاً پاسخ ChatGPT را به‌صورت مستقل و انتقادی بررسی کن.\n\nمأموریت:\n${mission}\n\nپاسخ ChatGPT:\n${g}\n\nنقاط قوت و ضعف، فرض‌های نادرست، ریسک‌های نادیده‌گرفته‌شده و پیشنهادهای اصلاحی را مشخص کن. اگر موافقی دلیل بیاور و اگر مخالفی مستند توضیح بده.`;
+ else text=`لطفاً پاسخ Claude را به‌صورت مستقل و انتقادی بررسی کن.\n\nمأموریت:\n${mission}\n\nپاسخ Claude:\n${c}\n\nنقاط قوت و ضعف، فرض‌های نادرست، ریسک‌های نادیده‌گرفته‌شده و پیشنهادهای اصلاحی را مشخص کن. اگر موافقی دلیل بیاور و اگر مخالفی مستند توضیح بده.`;
+ document.getElementById('handoff').value=text;
+}
+function makeVerdict(){
+ document.getElementById('handoff').value=`نقش تو داور بی‌طرف است. پاسخ‌ها را مقایسه کن و صرفاً برای ایجاد توافق، نظرها را یکی نکن.\n\nمأموریت:\n${val('mission')}\n\nپاسخ ChatGPT:\n${val('gpt')}\n\nپاسخ Claude:\n${val('claude')}\n\nخروجی را در این قالب بده: ۱) موارد توافق ۲) اختلاف‌های اساسی ۳) شواهد و داده‌های لازم ۴) ریسک‌ها و عدم قطعیت‌ها ۵) جمع‌بندی پیشنهادی و قدم بعدی. تصمیم نهایی با انسان است.`;
+}
+</script>
+</body></html>
